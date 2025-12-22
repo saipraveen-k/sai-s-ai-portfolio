@@ -1,54 +1,38 @@
-import { Github, ExternalLink, Brain, MessageSquare, FileSearch, ShoppingCart, Image, Database } from "lucide-react";
+import { Github, Brain, MessageSquare, FileSearch, Users } from "lucide-react";
 import { Button } from "./ui/button";
 
 const projects = [
   {
-    title: "LLM-Powered RAG System",
-    description: "Built a Retrieval-Augmented Generation system using LangChain and OpenAI GPT for intelligent document Q&A. Implemented vector embeddings with FAISS for efficient semantic search.",
-    icon: Brain,
-    tags: ["Python", "LangChain", "OpenAI", "FAISS", "RAG"],
-    github: "https://github.com/saipraveen-k",
-    featured: true,
-  },
-  {
-    title: "AI Chatbot with NLP",
-    description: "Developed an intelligent conversational AI chatbot using Natural Language Processing techniques. Implemented intent classification and entity recognition for context-aware responses.",
+    title: "Spam News Detection System",
+    description: "Developed a machine learning system to classify and detect fake/spam news using text preprocessing and classification models.",
     icon: MessageSquare,
-    tags: ["Python", "NLP", "TensorFlow", "NLTK", "Flask"],
+    tags: ["Python", "Machine Learning", "NLP"],
     github: "https://github.com/saipraveen-k",
     featured: true,
   },
   {
-    title: "Document Analysis System",
-    description: "Created an automated document analysis pipeline for extracting insights from PDFs and images using OCR and ML classification algorithms.",
+    title: "Employee Promotion Evaluation System",
+    description: "Built a predictive model to evaluate employee promotion eligibility based on historical and performance data.",
+    icon: Users,
+    tags: ["Python", "Machine Learning", "Data Analysis"],
+    github: "https://github.com/saipraveen-k",
+    featured: false,
+  },
+  {
+    title: "LLM-Based Intelligent Document Understanding System",
+    description: "Designed an AI system to extract relevant information from unstructured documents and answer user queries with justification.",
     icon: FileSearch,
-    tags: ["Python", "OCR", "ML", "Tesseract", "PDF Processing"],
-    github: "https://github.com/saipraveen-k",
-    featured: false,
-  },
-  {
-    title: "E-Commerce Price Predictor",
-    description: "Built a machine learning model to predict product prices based on features and market trends. Used regression algorithms with feature engineering for accurate predictions.",
-    icon: ShoppingCart,
-    tags: ["Python", "Scikit-learn", "Pandas", "Regression", "EDA"],
-    github: "https://github.com/saipraveen-k",
-    featured: false,
-  },
-  {
-    title: "Image Classification CNN",
-    description: "Developed a Convolutional Neural Network for multi-class image classification. Achieved high accuracy using data augmentation and transfer learning techniques.",
-    icon: Image,
-    tags: ["Python", "TensorFlow", "CNN", "Transfer Learning", "Keras"],
+    tags: ["Python", "NLP", "Large Language Models", "RAG"],
     github: "https://github.com/saipraveen-k",
     featured: true,
   },
   {
-    title: "Data Visualization Dashboard",
-    description: "Created interactive dashboards for data visualization and business analytics using Python libraries and web technologies.",
-    icon: Database,
-    tags: ["Python", "Plotly", "Dash", "Pandas", "Data Analysis"],
+    title: "Agentic AI System for Pharma Innovation & Drug Repurposing",
+    description: "Developed an agent-based AI platform to assist pharmaceutical research and drug repurposing workflows.",
+    icon: Brain,
+    tags: ["AI/ML", "Research Automation", "Agentic AI"],
     github: "https://github.com/saipraveen-k",
-    featured: false,
+    featured: true,
   },
 ];
 
@@ -78,13 +62,11 @@ const ProjectsSection = () => {
           </div>
 
           {/* Projects Grid */}
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div className="grid md:grid-cols-2 lg:grid-cols-2 gap-6">
             {projects.map((project, index) => (
               <div
                 key={project.title}
-                className={`card-glass rounded-2xl p-6 hover:border-primary/50 transition-all duration-300 group relative ${
-                  project.featured ? "md:col-span-1" : ""
-                }`}
+                className={`card-glass rounded-2xl p-6 hover:border-primary/50 transition-all duration-300 group relative`}
               >
                 {/* Featured Badge */}
                 {project.featured && (
@@ -104,13 +86,13 @@ const ProjectsSection = () => {
                 </h3>
 
                 {/* Description */}
-                <p className="text-muted-foreground text-sm mb-6 leading-relaxed line-clamp-3">
+                <p className="text-muted-foreground text-sm mb-6 leading-relaxed">
                   {project.description}
                 </p>
 
                 {/* Tags */}
                 <div className="flex flex-wrap gap-2 mb-6">
-                  {project.tags.slice(0, 4).map((tag) => (
+                  {project.tags.map((tag) => (
                     <span
                       key={tag}
                       className="px-2 py-1 rounded-md bg-muted/50 text-muted-foreground text-xs"
@@ -118,11 +100,6 @@ const ProjectsSection = () => {
                       {tag}
                     </span>
                   ))}
-                  {project.tags.length > 4 && (
-                    <span className="px-2 py-1 rounded-md bg-primary/20 text-primary text-xs">
-                      +{project.tags.length - 4}
-                    </span>
-                  )}
                 </div>
 
                 {/* Actions */}

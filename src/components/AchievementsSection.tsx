@@ -1,39 +1,44 @@
-import { Trophy, Award, Medal, Star, Users, Target } from "lucide-react";
+import { Trophy, Award, Medal, Star, Users } from "lucide-react";
 
 const achievements = [
   {
     icon: Trophy,
     title: "Hackathon Top 10 Finalist",
-    description: "Secured Top 10 position in a national-level hackathon competing against 500+ teams",
+    description: "Top 10 Finalist in a hackathon hosted by Aditya University in collaboration with Google, evaluated by industry professionals",
     highlight: true,
   },
   {
     icon: Award,
-    title: "AWS Certified",
-    description: "Completed AWS Academy Machine Learning certification with distinction",
+    title: "EY Techathon Shortlisted",
+    description: "Shortlisted in national-level hackathons, including EY Techathon",
     highlight: false,
   },
   {
     icon: Star,
     title: "Academic Excellence",
-    description: "Maintaining 9.2 CGPA in B.Tech AI/ML with consistent performance",
+    description: "Maintained excellent academic performance with a CGPA of 9.2 in Diploma (Computer Engineering)",
     highlight: true,
   },
   {
     icon: Users,
     title: "Team Leadership",
-    description: "Led multiple hackathon teams and coordinated successful project deliveries",
+    description: "Recognized for technical contribution and leadership as a Team Lead in hackathons and collaborative projects",
     highlight: false,
   },
 ];
 
 const certifications = [
-  "AWS Machine Learning Foundations",
-  "Python for Data Science - IBM",
-  "Machine Learning Specialization - Coursera",
-  "Deep Learning with TensorFlow",
-  "Natural Language Processing",
-  "Data Visualization with Python",
+  "Artificial Intelligence Internship – Plasmid (MSME, Govt. of India)",
+  "Data Science Internship – Millennium Software Solutions",
+  "Generative AI Workshop – JNTU Gurajada Vizianagaram",
+  "Tailwind CSS Bootcamp – LetsUpgrade",
+  "Python Zero to Hero (5 Days) – LetsUpgrade",
+  "Flutter Zero to Hero – LetsUpgrade",
+  "Develop Your Own Google Assistant with AI – LetsUpgrade",
+  "Agile Software Engineering – Aditya University",
+  "Artificial Intelligence – Aditya University",
+  "Data Visualization with Python – LetsUpgrade",
+  "Entrepreneurship Orientation Program – NSIC",
 ];
 
 const AchievementsSection = () => {
@@ -107,7 +112,7 @@ const AchievementsSection = () => {
                 <Medal className="w-6 h-6 text-secondary" />
               </div>
               <h3 className="font-display text-2xl font-bold text-foreground">
-                Certifications
+                Certifications & Workshops
               </h3>
             </div>
 

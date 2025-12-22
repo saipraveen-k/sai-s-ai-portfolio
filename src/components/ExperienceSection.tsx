@@ -1,37 +1,21 @@
-import { Briefcase, Calendar, Building2, ExternalLink } from "lucide-react";
+import { Briefcase, Calendar, Building2 } from "lucide-react";
 
 const experiences = [
   {
-    title: "Machine Learning Intern",
-    company: "Infosys Springboard",
-    duration: "June 2024 - August 2024",
+    title: "AI & ML Intern",
+    company: "Plasmid (MSME, Government of India)",
+    duration: "Feb 2025 – Apr 2025",
     type: "Internship",
-    description: "Developed and deployed ML models for predictive analytics. Worked on data preprocessing, feature engineering, and model optimization using Python and scikit-learn.",
-    skills: ["Python", "Scikit-learn", "Data Analysis", "ML Models"],
+    description: "Worked on AI & ML concepts with practical exposure to real-world use cases. Assisted in data handling, preprocessing, and model development workflows. Gained industry-level understanding of AI-driven problem solving.",
+    skills: ["AI/ML", "Data Handling", "Model Development", "Problem Solving"],
   },
   {
     title: "Data Science Intern",
-    company: "Verzeo",
-    duration: "March 2024 - May 2024",
+    company: "Millennium Software Solutions, Visakhapatnam",
+    duration: "Nov 2024 – May 2025",
     type: "Internship",
-    description: "Performed exploratory data analysis and built visualization dashboards. Created predictive models for business insights using various ML algorithms.",
-    skills: ["Data Visualization", "Pandas", "EDA", "Statistical Analysis"],
-  },
-  {
-    title: "AI/ML Training",
-    company: "AWS Academy",
-    duration: "January 2024 - March 2024",
-    type: "Training",
-    description: "Completed comprehensive training on AWS ML services including SageMaker, Rekognition, and Comprehend. Built end-to-end ML pipelines on cloud infrastructure.",
-    skills: ["AWS SageMaker", "Cloud ML", "Deep Learning", "MLOps"],
-  },
-  {
-    title: "Python Developer Intern",
-    company: "CodSoft",
-    duration: "November 2023 - January 2024",
-    type: "Internship",
-    description: "Developed Python applications and automated scripts. Created GUI applications using Tkinter and worked on web scraping projects.",
-    skills: ["Python", "Tkinter", "Automation", "Web Scraping"],
+    description: "Completed comprehensive training in Data Science, Power BI, and DBMS. Performed data cleaning, preprocessing, and visualization. Built analytical dashboards and gained exposure to ML & deep learning concepts.",
+    skills: ["Data Science", "Power BI", "DBMS", "Data Visualization", "ML/DL"],
   },
 ];
 

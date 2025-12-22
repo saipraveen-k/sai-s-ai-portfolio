@@ -3,21 +3,21 @@ import { GraduationCap, Calendar, MapPin, Award } from "lucide-react";
 const education = [
   {
     degree: "B.Tech in Artificial Intelligence & Machine Learning",
-    institution: "Aditya Engineering College",
-    location: "Surampalem, Andhra Pradesh",
-    duration: "2022 - 2026",
-    cgpa: "9.2",
+    institution: "Aditya University",
+    location: "Andhra Pradesh",
+    duration: "2025 - 2028",
+    cgpa: "",
     status: "In Progress",
     highlights: ["AI/ML Specialization", "Data Science", "Software Development"],
   },
   {
-    degree: "Diploma in Computer Engineering",
-    institution: "Government Polytechnic",
-    location: "Tuni, Andhra Pradesh",
-    duration: "2019 - 2022",
-    cgpa: "8.5",
+    degree: "Diploma – Computer Engineering (SBTET)",
+    institution: "Aditya Polytechnic Colleges",
+    location: "Andhra Pradesh",
+    duration: "2022 - 2025",
+    cgpa: "9.2",
     status: "Completed",
-    highlights: ["Computer Fundamentals", "Programming Basics", "Database Management"],
+    highlights: ["Computer Engineering", "Programming", "Database Management"],
   },
 ];
 
