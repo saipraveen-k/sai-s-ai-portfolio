@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { Menu, X, Bot } from "lucide-react";
+import { Menu, X } from "lucide-react";
 import { Button } from "./ui/button";
 
 const navLinks = [
@@ -51,10 +51,7 @@ const Navbar = () => {
             }}
             className="flex items-center gap-2 group"
           >
-            <div className="w-10 h-10 rounded-lg bg-primary/20 border border-primary/50 flex items-center justify-center group-hover:shadow-[0_0_20px_hsl(187_100%_50%/0.5)] transition-all duration-300">
-              <Bot className="w-5 h-5 text-primary" />
-            </div>
-            <span className="font-display font-bold text-lg text-gradient hidden sm:block">
+            <span className="font-display font-bold text-xl text-gradient">
               SAI PRAVEEN
             </span>
           </a>
