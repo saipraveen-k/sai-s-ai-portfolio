@@ -1,113 +1,76 @@
-import { Code, Brain, Wrench, Globe } from "lucide-react";
+import { Code, Brain, BarChart3, Globe, Wrench } from "lucide-react";
 
 const skillCategories = [
   {
     title: "Programming Languages",
     icon: Code,
-    skills: [
-      { name: "Python", level: 90 },
-      { name: "C++", level: 75 },
-      { name: "Java", level: 70 },
-    ],
+    skills: ["Python", "JavaScript", "C", "C++", "Java"],
   },
   {
-    title: "AI / ML / Data Science",
+    title: "AI / Machine Learning",
     icon: Brain,
-    skills: [
-      { name: "Machine Learning", level: 85 },
-      { name: "Deep Learning (Fundamentals)", level: 75 },
-      { name: "Natural Language Processing (NLP)", level: 80 },
-      { name: "Data Preprocessing & Cleaning", level: 88 },
-      { name: "Model Training & Evaluation", level: 82 },
-      { name: "Pandas, NumPy", level: 90 },
-      { name: "Data Visualization", level: 85 },
-      { name: "Microsoft Power BI", level: 78 },
-      { name: "Prompt Engineering", level: 80 },
-    ],
+    skills: ["Machine Learning", "Predictive Modeling", "Model Evaluation", "AutoML", "NLP Basics"],
   },
   {
-    title: "Web & App Development",
+    title: "Data & Analytics",
+    icon: BarChart3,
+    skills: ["Data Analysis", "Power BI", "Feature Engineering", "Data Visualization"],
+  },
+  {
+    title: "Web & Automation",
     icon: Globe,
-    skills: [
-      { name: "HTML", level: 85 },
-      { name: "CSS", level: 80 },
-      { name: "Tailwind CSS", level: 75 },
-      { name: "JavaScript (Basics)", level: 65 },
-      { name: "Flutter (Basics)", level: 55 },
-    ],
+    skills: ["HTML", "CSS", "JavaScript", "PHP", "Automation Scripts"],
   },
   {
-    title: "Tools & Methodologies",
+    title: "Tools",
     icon: Wrench,
-    skills: [
-      { name: "Git & GitHub", level: 85 },
-      { name: "VS Code", level: 90 },
-      { name: "Jupyter Notebook", level: 88 },
-      { name: "Agile & Scrum (Basics)", level: 60 },
-    ],
+    skills: ["Git", "GitHub", "VS Code", "Jupyter Notebook"],
   },
 ];
 
 const SkillsSection = () => {
   return (
-    <section id="skills" className="py-20 md:py-32 relative overflow-hidden">
-      {/* Background */}
-      <div className="absolute top-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-primary/50 to-transparent" />
-      <div className="absolute top-1/3 right-0 w-96 h-96 bg-primary/5 rounded-full blur-[150px]" />
-      <div className="absolute bottom-1/3 left-0 w-96 h-96 bg-secondary/5 rounded-full blur-[150px]" />
+    <section id="skills" className="py-20 md:py-28 relative bg-muted/20">
+      <div className="absolute top-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-border to-transparent" />
       
-      <div className="container mx-auto px-4 relative z-10">
-        <div className="max-w-6xl mx-auto">
+      <div className="container mx-auto px-4">
+        <div className="max-w-5xl mx-auto">
           {/* Section Header */}
           <div className="text-center mb-16">
             <span className="inline-block px-4 py-2 rounded-full border border-primary/30 bg-primary/10 text-primary text-sm font-medium mb-4">
               Technical Skills
             </span>
-            <h2 className="font-display text-3xl sm:text-4xl md:text-5xl font-bold">
-              <span className="text-foreground">Skills & </span>
-              <span className="text-gradient">Expertise</span>
+            <h2 className="font-display text-3xl sm:text-4xl font-bold text-foreground">
+              Skills & Expertise
             </h2>
           </div>
 
           {/* Skills Grid */}
-          <div className="grid md:grid-cols-2 gap-8">
-            {skillCategories.map((category, categoryIndex) => (
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {skillCategories.map((category) => (
               <div
                 key={category.title}
-                className="card-glass rounded-2xl p-6 md:p-8 hover:border-primary/50 transition-all duration-300 group"
+                className="bg-background rounded-2xl border border-border/50 p-6 hover:border-primary/30 transition-all duration-300"
               >
                 {/* Category Header */}
-                <div className="flex items-center gap-4 mb-6">
-                  <div className="w-12 h-12 rounded-xl bg-primary/20 border border-primary/30 flex items-center justify-center group-hover:shadow-[0_0_20px_hsl(187_100%_50%/0.3)] transition-all duration-300">
-                    <category.icon className="w-6 h-6 text-primary" />
+                <div className="flex items-center gap-3 mb-5">
+                  <div className="w-10 h-10 rounded-lg bg-primary/10 border border-primary/20 flex items-center justify-center">
+                    <category.icon className="w-5 h-5 text-primary" />
                   </div>
-                  <h3 className="font-display text-xl font-bold text-foreground">
+                  <h3 className="font-display font-semibold text-foreground">
                     {category.title}
                   </h3>
                 </div>
 
-                {/* Skills List */}
-                <div className="space-y-4">
-                  {category.skills.map((skill, skillIndex) => (
-                    <div key={skill.name}>
-                      <div className="flex items-center justify-between mb-2">
-                        <span className="text-sm font-medium text-foreground">
-                          {skill.name}
-                        </span>
-                        <span className="text-xs font-bold text-primary">
-                          {skill.level}%
-                        </span>
-                      </div>
-                      <div className="h-2 bg-muted rounded-full overflow-hidden">
-                        <div
-                          className="h-full bg-gradient-to-r from-primary to-secondary rounded-full transition-all duration-1000 ease-out"
-                          style={{
-                            width: `${skill.level}%`,
-                            animationDelay: `${categoryIndex * 200 + skillIndex * 100}ms`,
-                          }}
-                        />
-                      </div>
-                    </div>
+                {/* Skills Tags */}
+                <div className="flex flex-wrap gap-2">
+                  {category.skills.map((skill) => (
+                    <span
+                      key={skill}
+                      className="px-3 py-1.5 rounded-lg bg-muted/50 text-muted-foreground text-sm border border-border/50 hover:border-primary/30 hover:text-primary transition-colors duration-200"
+                    >
+                      {skill}
+                    </span>
                   ))}
                 </div>
               </div>

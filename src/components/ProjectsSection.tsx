@@ -1,138 +1,166 @@
-import { Github, Brain, MessageSquare, FileSearch, Users } from "lucide-react";
+import { Github, ExternalLink, TrendingUp, Users, Search, Building2, Bike, QrCode } from "lucide-react";
 import { Button } from "./ui/button";
 
 const projects = [
   {
-    title: "Spam News Detection System",
-    description: "Developed a machine learning system to classify and detect fake/spam news using text preprocessing and classification models.",
-    icon: MessageSquare,
-    tags: ["Python", "Machine Learning", "NLP"],
+    title: "Customer Churn Prediction",
+    icon: TrendingUp,
+    problem: "Predict customer churn using behavioral data to help businesses retain customers.",
+    achievements: [
+      "Built ML classification model with high accuracy",
+      "Implemented feature engineering for behavioral patterns",
+      "Created actionable insights dashboard",
+    ],
+    tech: ["Python", "Scikit-learn", "Pandas"],
     github: "https://github.com/saipraveen-k",
-    featured: true,
   },
   {
     title: "Employee Promotion Evaluation System",
-    description: "Built a predictive model to evaluate employee promotion eligibility based on historical and performance data.",
     icon: Users,
-    tags: ["Python", "Machine Learning", "Data Analysis"],
+    problem: "AI-based evaluation system to assess employee promotion eligibility.",
+    achievements: [
+      "Developed predictive model using historical data",
+      "Applied AutoML concepts for model optimization",
+      "Achieved high prediction accuracy on test data",
+    ],
+    tech: ["Python", "Machine Learning", "AutoML"],
     github: "https://github.com/saipraveen-k",
-    featured: false,
   },
   {
-    title: "LLM-Based Intelligent Document Understanding System",
-    description: "Designed an AI system to extract relevant information from unstructured documents and answer user queries with justification.",
-    icon: FileSearch,
-    tags: ["Python", "NLP", "Large Language Models", "RAG"],
+    title: "Query Retrieval System",
+    icon: Search,
+    problem: "Fast retrieval system for problem-solving and hackathon use cases.",
+    achievements: [
+      "Implemented NLP-based query matching",
+      "Built efficient search algorithms",
+      "Optimized for quick response times",
+    ],
+    tech: ["Python", "NLP", "Information Retrieval"],
     github: "https://github.com/saipraveen-k",
-    featured: true,
   },
   {
-    title: "Agentic AI System for Pharma Innovation & Drug Repurposing",
-    description: "Developed an agent-based AI platform to assist pharmaceutical research and drug repurposing workflows.",
-    icon: Brain,
-    tags: ["AI/ML", "Research Automation", "Agentic AI"],
+    title: "Hotel Management Website",
+    icon: Building2,
+    problem: "Full-stack offline-capable web application for hotel operations.",
+    achievements: [
+      "Built complete booking and management system",
+      "Implemented offline functionality",
+      "Created responsive UI for all devices",
+    ],
+    tech: ["HTML", "CSS", "JavaScript", "PHP"],
     github: "https://github.com/saipraveen-k",
-    featured: true,
+  },
+  {
+    title: "Bike Rental Automation System",
+    icon: Bike,
+    problem: "Automated rental platform with AI-assisted logic for bike rentals.",
+    achievements: [
+      "Developed automated booking system",
+      "Implemented AI-assisted pricing logic",
+      "Built user-friendly rental interface",
+    ],
+    tech: ["Web Technologies", "Automation"],
+    github: "https://github.com/saipraveen-k",
+  },
+  {
+    title: "Barcode / QR Generator",
+    icon: QrCode,
+    problem: "Utility automation tool for generating barcodes and QR codes.",
+    achievements: [
+      "Built versatile code generation tool",
+      "Supports multiple barcode formats",
+      "Clean and intuitive interface",
+    ],
+    tech: ["JavaScript", "Automation"],
+    github: "https://github.com/saipraveen-k",
   },
 ];
 
 const ProjectsSection = () => {
   return (
-    <section id="projects" className="py-20 md:py-32 relative overflow-hidden">
-      {/* Background */}
-      <div className="absolute top-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-primary/50 to-transparent" />
-      <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-primary/5 rounded-full blur-[150px]" />
-      <div className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-secondary/5 rounded-full blur-[150px]" />
+    <section id="projects" className="py-20 md:py-28 relative">
+      <div className="absolute top-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-border to-transparent" />
       
-      <div className="container mx-auto px-4 relative z-10">
+      <div className="container mx-auto px-4">
         <div className="max-w-6xl mx-auto">
           {/* Section Header */}
           <div className="text-center mb-16">
             <span className="inline-block px-4 py-2 rounded-full border border-primary/30 bg-primary/10 text-primary text-sm font-medium mb-4">
               Projects
             </span>
-            <h2 className="font-display text-3xl sm:text-4xl md:text-5xl font-bold mb-4">
-              <span className="text-foreground">Featured </span>
-              <span className="text-gradient">Projects</span>
+            <h2 className="font-display text-3xl sm:text-4xl font-bold mb-4 text-foreground">
+              Featured Work
             </h2>
             <p className="text-muted-foreground max-w-2xl mx-auto">
-              A collection of AI/ML projects showcasing my skills in machine learning, 
-              natural language processing, and software development.
+              A selection of projects showcasing my experience in machine learning, 
+              data science, and full-stack development.
             </p>
           </div>
 
           {/* Projects Grid */}
-          <div className="grid md:grid-cols-2 lg:grid-cols-2 gap-6">
-            {projects.map((project, index) => (
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {projects.map((project) => (
               <div
                 key={project.title}
-                className={`card-glass rounded-2xl p-6 hover:border-primary/50 transition-all duration-300 group relative`}
+                className="bg-background rounded-2xl border border-border/50 p-6 hover:border-primary/30 transition-all duration-300 flex flex-col"
               >
-                {/* Featured Badge */}
-                {project.featured && (
-                  <div className="absolute -top-2 -right-2 px-3 py-1 rounded-full bg-gradient-to-r from-primary to-secondary text-primary-foreground text-xs font-bold shadow-lg">
-                    Featured
+                {/* Header */}
+                <div className="flex items-start gap-4 mb-4">
+                  <div className="w-12 h-12 rounded-xl bg-primary/10 border border-primary/20 flex items-center justify-center shrink-0">
+                    <project.icon className="w-6 h-6 text-primary" />
                   </div>
-                )}
-
-                {/* Icon */}
-                <div className="w-14 h-14 rounded-xl bg-primary/20 border border-primary/30 flex items-center justify-center mb-6 group-hover:shadow-[0_0_20px_hsl(187_100%_50%/0.3)] transition-all duration-300">
-                  <project.icon className="w-7 h-7 text-primary" />
+                  <h3 className="font-display font-bold text-foreground text-lg leading-tight">
+                    {project.title}
+                  </h3>
                 </div>
 
-                {/* Title */}
-                <h3 className="font-display text-xl font-bold text-foreground mb-3 group-hover:text-gradient transition-all duration-300">
-                  {project.title}
-                </h3>
-
-                {/* Description */}
-                <p className="text-muted-foreground text-sm mb-6 leading-relaxed">
-                  {project.description}
+                {/* Problem Statement */}
+                <p className="text-muted-foreground text-sm mb-4">
+                  {project.problem}
                 </p>
 
-                {/* Tags */}
-                <div className="flex flex-wrap gap-2 mb-6">
-                  {project.tags.map((tag) => (
+                {/* Achievements */}
+                <ul className="space-y-2 mb-4 flex-1">
+                  {project.achievements.map((achievement, index) => (
+                    <li key={index} className="flex items-start gap-2 text-sm text-muted-foreground">
+                      <span className="text-primary mt-1">•</span>
+                      <span>{achievement}</span>
+                    </li>
+                  ))}
+                </ul>
+
+                {/* Tech Stack */}
+                <div className="flex flex-wrap gap-2 mb-4">
+                  {project.tech.map((tech) => (
                     <span
-                      key={tag}
-                      className="px-2 py-1 rounded-md bg-muted/50 text-muted-foreground text-xs"
+                      key={tech}
+                      className="px-2 py-1 rounded-md bg-muted/50 text-xs text-muted-foreground"
                     >
-                      {tag}
+                      {tech}
                     </span>
                   ))}
                 </div>
 
-                {/* Actions */}
-                <div className="flex items-center gap-3">
-                  <Button
-                    variant="heroOutline"
-                    size="sm"
-                    asChild
-                    className="flex-1"
-                  >
-                    <a
-                      href={project.github}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                    >
-                      <Github className="w-4 h-4" />
-                      View Code
-                    </a>
-                  </Button>
-                </div>
+                {/* GitHub Link */}
+                <Button variant="outline" size="sm" className="w-full" asChild>
+                  <a href={project.github} target="_blank" rel="noopener noreferrer">
+                    <Github className="w-4 h-4 mr-2" />
+                    View on GitHub
+                  </a>
+                </Button>
               </div>
             ))}
           </div>
 
-          {/* View All Button */}
+          {/* View All Projects */}
           <div className="text-center mt-12">
-            <Button variant="glow" size="lg" asChild>
-              <a
-                href="https://github.com/saipraveen-k"
-                target="_blank"
+            <Button variant="heroOutline" size="lg" asChild>
+              <a 
+                href="https://github.com/saipraveen-k" 
+                target="_blank" 
                 rel="noopener noreferrer"
               >
-                <Github className="w-5 h-5" />
+                <ExternalLink className="w-5 h-5 mr-2" />
                 View All Projects on GitHub
               </a>
             </Button>
