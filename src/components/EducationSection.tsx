@@ -1,122 +1,94 @@
-import { GraduationCap, Calendar, MapPin, Award } from "lucide-react";
+import { GraduationCap, Calendar, MapPin } from "lucide-react";
 
 const education = [
   {
-    degree: "B.Tech in Artificial Intelligence & Machine Learning",
+    degree: "Bachelor of Technology (B.Tech)",
+    field: "Artificial Intelligence & Machine Learning",
     institution: "Aditya University",
-    location: "Andhra Pradesh",
-    duration: "2025 - 2028",
-    cgpa: "",
-    status: "In Progress",
-    highlights: ["AI/ML Specialization", "Data Science", "Software Development"],
+    duration: "2025 – 2028",
+    cgpa: "7.0",
+    status: "Pursuing",
   },
   {
-    degree: "Diploma – Computer Engineering (SBTET)",
-    institution: "Aditya Polytechnic Colleges",
-    location: "Andhra Pradesh",
-    duration: "2022 - 2025",
-    cgpa: "9.2",
+    degree: "Diploma in Computer Engineering (CME)",
+    field: "Computer Engineering",
+    institution: "Aditya Polytechnic College",
+    duration: "2022 – 2025",
+    cgpa: "9.43 / 10",
     status: "Completed",
-    highlights: ["Computer Engineering", "Programming", "Database Management"],
   },
 ];
 
 const EducationSection = () => {
   return (
-    <section id="education" className="py-20 md:py-32 relative overflow-hidden">
-      {/* Background */}
-      <div className="absolute inset-0 bg-muted/20" />
-      <div className="absolute top-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-primary/50 to-transparent" />
+    <section id="education" className="py-20 md:py-28 relative">
+      <div className="absolute top-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-border to-transparent" />
       
-      <div className="container mx-auto px-4 relative z-10">
+      <div className="container mx-auto px-4">
         <div className="max-w-4xl mx-auto">
           {/* Section Header */}
           <div className="text-center mb-16">
             <span className="inline-block px-4 py-2 rounded-full border border-primary/30 bg-primary/10 text-primary text-sm font-medium mb-4">
               Education
             </span>
-            <h2 className="font-display text-3xl sm:text-4xl md:text-5xl font-bold">
-              <span className="text-foreground">Academic </span>
-              <span className="text-gradient">Journey</span>
+            <h2 className="font-display text-3xl sm:text-4xl font-bold text-foreground">
+              Academic Background
             </h2>
           </div>
 
-          {/* Timeline */}
-          <div className="relative">
-            {/* Timeline Line */}
-            <div className="absolute left-0 md:left-1/2 top-0 bottom-0 w-px bg-gradient-to-b from-primary via-primary/50 to-transparent md:-translate-x-1/2" />
+          {/* Education Cards */}
+          <div className="space-y-6">
+            {education.map((edu) => (
+              <div
+                key={edu.degree}
+                className="bg-background rounded-2xl border border-border/50 p-6 md:p-8 hover:border-primary/30 transition-all duration-300"
+              >
+                <div className="flex flex-col md:flex-row md:items-start gap-6">
+                  {/* Icon */}
+                  <div className="w-12 h-12 rounded-xl bg-primary/10 border border-primary/20 flex items-center justify-center shrink-0">
+                    <GraduationCap className="w-6 h-6 text-primary" />
+                  </div>
 
-            {/* Education Cards */}
-            <div className="space-y-12">
-              {education.map((edu, index) => (
-                <div
-                  key={edu.degree}
-                  className={`relative flex flex-col md:flex-row gap-8 ${
-                    index % 2 === 0 ? "md:flex-row-reverse" : ""
-                  }`}
-                >
-                  {/* Timeline Dot */}
-                  <div className="absolute left-0 md:left-1/2 w-4 h-4 bg-primary rounded-full border-4 border-background shadow-[0_0_20px_hsl(187_100%_50%/0.5)] md:-translate-x-1/2 z-10" />
-
-                  {/* Card */}
-                  <div className={`ml-8 md:ml-0 md:w-1/2 ${index % 2 === 0 ? "md:pr-12" : "md:pl-12"}`}>
-                    <div className="card-glass rounded-2xl p-6 md:p-8 hover:border-primary/50 transition-all duration-300 group">
-                      {/* Status Badge */}
-                      <div className="flex items-center gap-2 mb-4">
-                        <span className={`px-3 py-1 rounded-full text-xs font-medium ${
-                          edu.status === "In Progress" 
-                            ? "bg-primary/20 text-primary border border-primary/30" 
-                            : "bg-secondary/20 text-secondary border border-secondary/30"
-                        }`}>
-                          {edu.status}
-                        </span>
-                        {edu.cgpa && (
-                          <span className="flex items-center gap-1 px-3 py-1 rounded-full bg-primary/10 text-primary text-xs font-bold border border-primary/20">
-                            <Award className="w-3 h-3" />
-                            CGPA: {edu.cgpa}
-                          </span>
-                        )}
+                  {/* Content */}
+                  <div className="flex-1">
+                    {/* Header */}
+                    <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-2 mb-3">
+                      <div>
+                        <h3 className="font-display text-xl font-bold text-foreground">
+                          {edu.degree}
+                        </h3>
+                        <p className="text-primary font-medium">{edu.field}</p>
                       </div>
+                      <span className={`inline-flex px-3 py-1 rounded-full text-xs font-medium ${
+                        edu.status === "Pursuing" 
+                          ? "bg-primary/10 text-primary border border-primary/20" 
+                          : "bg-muted text-muted-foreground border border-border/50"
+                      }`}>
+                        {edu.status}
+                      </span>
+                    </div>
 
-                      {/* Degree */}
-                      <h3 className="font-display text-xl font-bold text-foreground mb-2 group-hover:text-gradient transition-all duration-300">
-                        {edu.degree}
-                      </h3>
-
-                      {/* Institution */}
-                      <div className="flex items-center gap-2 text-muted-foreground mb-1">
-                        <GraduationCap className="w-4 h-4 text-primary" />
+                    {/* Details */}
+                    <div className="flex flex-wrap items-center gap-x-6 gap-y-2 text-muted-foreground mb-4">
+                      <div className="flex items-center gap-2">
+                        <MapPin className="w-4 h-4 text-primary" />
                         <span>{edu.institution}</span>
                       </div>
-
-                      {/* Location */}
-                      <div className="flex items-center gap-2 text-muted-foreground mb-1">
-                        <MapPin className="w-4 h-4 text-primary" />
-                        <span>{edu.location}</span>
-                      </div>
-
-                      {/* Duration */}
-                      <div className="flex items-center gap-2 text-muted-foreground mb-4">
+                      <div className="flex items-center gap-2">
                         <Calendar className="w-4 h-4 text-primary" />
                         <span>{edu.duration}</span>
                       </div>
+                    </div>
 
-                      {/* Highlights */}
-                      <div className="flex flex-wrap gap-2">
-                        {edu.highlights.map((highlight) => (
-                          <span
-                            key={highlight}
-                            className="px-3 py-1 rounded-lg bg-muted/50 text-muted-foreground text-xs"
-                          >
-                            {highlight}
-                          </span>
-                        ))}
-                      </div>
+                    {/* CGPA */}
+                    <div className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-muted/50 border border-border/50">
+                      <span className="text-muted-foreground text-sm">CGPA:</span>
+                      <span className="font-bold text-foreground">{edu.cgpa}</span>
                     </div>
                   </div>
                 </div>
-              ))}
-            </div>
+              </div>
+            ))}
           </div>
         </div>
       </div>
