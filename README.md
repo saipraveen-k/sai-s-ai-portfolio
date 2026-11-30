@@ -1,5 +1,7 @@
 # Sai's AI Portfolio
 
+![Demo](docs/demo.gif)
+
 A modern, interactive portfolio website built with React, TypeScript, and Tailwind CSS, showcasing my work in full-stack development, AI/ML, and competitive programming.
 
 ## Features
